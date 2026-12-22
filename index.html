@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi" data-reports="reports">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EduInsight | Kết quả học tập</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/highcharts.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/modules/exporting.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highcharts@12.4.0/modules/accessibility.js"></script>
+  <script defer src="./dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#filters">Tới bộ lọc</a>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>EduInsight</div>
+      <nav aria-label="Các phần báo cáo">
+        <a href="#overview">Tổng quan</a><a href="#support">Theo dõi hai kỳ</a><a href="#compare">So sánh</a>
+      </nav>
+      <button id="csv" disabled><span aria-hidden="true">↓</span> Xuất CSV</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">Báo cáo tổng hợp từ Flask</p><h1>Kết quả học tập của sinh viên</h1></div>
+      <p class="source">Nguồn dữ liệu<br><strong>MindX &nbsp;/&nbsp; Python for Everyone &nbsp;/&nbsp; Bài 10</strong></p>
+    </div>
+    <form id="filters" aria-label="Lọc sinh viên" tabindex="-1">
+      <label>Trạng thái học tập<select id="status">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Graduate">Đã tốt nghiệp</option><option value="Enrolled">Đang học</option><option value="Dropout">Đã bỏ học</option>
+      </select></label>
+      <label>Mã chương trình<select id="course"><option value="">Tất cả chương trình</option></select></label>
+      <label>Học bổng<select id="scholarship">
+        <option value="">Tất cả sinh viên</option><option value="1">Có học bổng</option><option value="0">Không có học bổng</option>
+      </select></label>
+      <button class="primary" id="apply">Áp dụng</button>
+      <button type="reset">Đặt lại</button>
+    </form>
+    <p id="message" role="status" aria-atomic="true">Đang tải dữ liệu…</p>
+    <noscript>Hãy bật JavaScript rồi mở lại trang.</noscript>
+    <div id="results" hidden>
+      <section id="overview" aria-label="Tổng quan" tabindex="-1">
+        <h2 class="sr">Tổng quan</h2>
+        <div class="metrics" id="metrics"></div>
+        <div class="grid">
+          <article id="distribution"></article>
+          <article id="units"></article>
+        </div>
+      </section>
+      <section id="support" tabindex="-1" aria-labelledby="focusTitle">
+        <h2 id="focusTitle">Sinh viên có đăng ký nhưng chưa qua môn nào</h2>
+        <div class="grid">
+          <article id="zero"></article>
+          <article class="insight" id="transition"></article>
+        </div>
+      </section>
+      <section id="compare" tabindex="-1" aria-labelledby="compareTitle">
+        <h2 id="compareTitle">So sánh kết quả giữa các nhóm</h2>
+        <div class="grid">
+          <article id="grades"></article>
+          <article id="programs"></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/TranTrungDuc17112007/EduInsight">Mã nguồn EduInsight</a>
+    <span>Số liệu tổng hợp từ <a href="https://doi.org/10.24432/C5MC89">Realinho và cộng sự, UCI (2021)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Không dùng để dự báo từng cá nhân.</span>
+  </footer>
+</body>
+</html>
